@@ -1,0 +1,158 @@
+<Window x:Class="CustomerSupportWPF.Views.UserManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="User Management"
+        Height="500" Width="600"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterOwner">
+
+    <Border Background="{StaticResource BackgroundBrush}" CornerRadius="20">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource SurfaceBrush}" 
+                    CornerRadius="20,20,0,0"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid Margin="20,0">
+                    <TextBlock Text="👥 User Management" 
+                              FontSize="18" 
+                              FontWeight="Bold" 
+                              Foreground="{StaticResource TextPrimaryBrush}"
+                              VerticalAlignment="Center"/>
+                    
+                    <Button Content="✕" 
+                            HorizontalAlignment="Right" 
+                            VerticalAlignment="Center"
+                            Width="35" 
+                            Height="35"
+                            FontSize="16"
+                            Background="Transparent"
+                            Foreground="{StaticResource TextSecondaryBrush}"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            Command="{Binding CloseCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" 
+                                                    CornerRadius="18">
+                                                <ContentPresenter HorizontalAlignment="Center" 
+                                                                VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Foreground" Value="White"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <Border Grid.Row="1" Style="{StaticResource GlassPanel}" Margin="30">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="Promote User to Admin" 
+                                  Foreground="{StaticResource TextPrimaryBrush}" 
+                                  FontSize="16" 
+                                  FontWeight="SemiBold" 
+                                  Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Select a user to promote to Admin role. Admin users can view all tickets, manage ticket assignments, and perform administrative actions." 
+                                  Foreground="{StaticResource TextSecondaryBrush}" 
+                                  FontSize="13" 
+                                  TextWrapping="Wrap"
+                                  Margin="0,0,0,25"/>
+
+                        <!-- User Selection -->
+                        <TextBlock Text="Select User" 
+                                  Foreground="{StaticResource TextSecondaryBrush}" 
+                                  FontSize="12" 
+                                  Margin="0,0,0,8"/>
+                        
+                        <ComboBox Style="{StaticResource ModernComboBox}"
+                                 ItemsSource="{Binding Users}"
+                                 SelectedItem="{Binding SelectedUser}"
+                                 DisplayMemberPath="Name"
+                                 Height="45"
+                                 Margin="0,0,0,25"/>
+
+                        <!-- Selected User Info -->
+                        <Border Background="{StaticResource SurfaceBrush}"
+                               CornerRadius="8"
+                               Padding="15"
+                               Margin="0,0,0,25"
+                               Visibility="{Binding SelectedUser, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel>
+                                <TextBlock Text="Selected User" 
+                                          Foreground="{StaticResource TextSecondaryBrush}" 
+                                          FontSize="11" 
+                                          Margin="0,0,0,5"/>
+                                <TextBlock Text="{Binding SelectedUser.Name}" 
+                                          Foreground="{StaticResource TextPrimaryBrush}" 
+                                          FontSize="16" 
+                                          FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Action Button -->
+                        <Button Content="⬆️ Make Admin" 
+                               Style="{StaticResource PrimaryButton}" 
+                               Command="{Binding MakeAdminCommand}"
+                               Height="50"
+                               FontSize="15"/>
+
+                        <!-- Info Message -->
+                        <Border Background="#1A6366F1"
+                               BorderBrush="{StaticResource PrimaryBrush}"
+                               BorderThickness="1"
+                               CornerRadius="8"
+                               Padding="15"
+                               Margin="0,25,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="ℹ️" FontSize="18" Margin="0,0,10,0"/>
+                                <TextBlock Text="This action cannot be undone. The user will immediately gain admin privileges." 
+                                          Foreground="{StaticResource TextSecondaryBrush}" 
+                                          FontSize="12" 
+                                          TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Loading Overlay -->
+                    <Grid Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}"
+                         Background="#80000000"
+                         Margin="-24">
+                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                            <TextBlock Text="⏳" FontSize="48" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Processing..." 
+                                      Foreground="White" 
+                                      FontSize="14" 
+                                      HorizontalAlignment="Center" 
+                                      Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,133 @@
+═══════════════════════════════════════════════════════════════════════
+  CUSTOMER SUPPORT WPF APPLICATION - QUICK START GUIDE
+═══════════════════════════════════════════════════════════════════════
+
+📦 WHAT YOU HAVE
+───────────────────────────────────────────────────────────────────────
+A complete, production-ready WPF desktop application for managing 
+customer support tickets with a modern "Liquid Glass" UI design.
+
+✅ FEATURES
+───────────────────────────────────────────────────────────────────────
+✓ Beautiful modern UI with glassmorphism effects
+✓ Full ticket management (Create, View, Update, Delete)
+✓ User and Admin roles
+✓ Real-time search and filtering
+✓ Dashboard with statistics
+✓ Ticket history tracking
+✓ User management (promote to admin)
+✓ JWT authentication
+✓ Loading indicators and error handling
+
+🔧 REQUIREMENTS
+───────────────────────────────────────────────────────────────────────
+1. Windows 10 or 11
+2. .NET 8.0 SDK or Runtime
+   Download: https://dotnet.microsoft.com/download/dotnet/8.0
+3. Visual Studio 2022 (recommended) or VS Code
+4. Running Customer Support API at http://localhost:7084
+
+📂 INSTALLATION (3 STEPS)
+───────────────────────────────────────────────────────────────────────
+
+STEP 1: Extract the Archive
+   - Extract CustomerSupportWPF.tar.gz to a folder
+   - Navigate to the CustomerSupportWPF folder
+
+STEP 2: Open in Visual Studio
+   - Double-click CustomerSupportWPF.sln
+   - Wait for NuGet packages to restore
+   
+STEP 3: Run the Application
+   - Press F5 (or Ctrl+F5)
+   - Application will launch
+
+🚀 FIRST RUN
+───────────────────────────────────────────────────────────────────────
+1. Make sure the backend API is running
+2. Click "Create Account" to register
+3. Enter username and password
+4. Login with your credentials
+5. Start managing tickets!
+
+📁 PROJECT STRUCTURE
+───────────────────────────────────────────────────────────────────────
+CustomerSupportWPF/
+├── README.md              ← Full documentation
+├── SETUP.md               ← Detailed setup guide
+├── PROJECT_OVERVIEW.md    ← Technical overview
+├── Models/                ← Data models
+├── ViewModels/            ← MVVM view models
+├── Views/                 ← XAML UI files
+├── Services/              ← API integration
+├── Converters/            ← Value converters
+└── Styles/                ← UI themes
+
+🎨 SCREENS INCLUDED
+───────────────────────────────────────────────────────────────────────
+1. Login Window           - Secure authentication
+2. Main Dashboard         - Ticket list & statistics
+3. Create Ticket          - Submit new tickets
+4. Ticket Details         - View & manage tickets
+5. User Management        - Promote users to admin (Admin only)
+
+⚙️ CONFIGURATION
+───────────────────────────────────────────────────────────────────────
+API Endpoint: http://localhost:7084/api/
+To change: Edit Services/ApiService.cs line 19
+
+📖 DOCUMENTATION
+───────────────────────────────────────────────────────────────────────
+README.md            - Complete feature list and usage
+SETUP.md             - Detailed installation guide
+PROJECT_OVERVIEW.md  - Technical architecture details
+
+🎯 KEY TECHNOLOGIES
+───────────────────────────────────────────────────────────────────────
+• Framework: .NET 8.0
+• UI: WPF (Windows Presentation Foundation)
+• Pattern: MVVM (Model-View-ViewModel)
+• HTTP: HttpClient with async/await
+• Auth: JWT tokens
+• DI: Microsoft.Extensions.DependencyInjection
+• JSON: Newtonsoft.Json
+
+🔑 DEFAULT ROLES
+───────────────────────────────────────────────────────────────────────
+USER:
+  ✓ Create tickets
+  ✓ View own tickets
+  ✓ Add comments
+  ✓ Search tickets
+
+ADMIN (All user features plus):
+  ✓ View ALL tickets
+  ✓ Assign tickets
+  ✓ Change status
+  ✓ Delete tickets
+  ✓ Promote users to admin
+
+❓ TROUBLESHOOTING
+───────────────────────────────────────────────────────────────────────
+Problem: Build errors
+Solution: Run 'dotnet restore' in project folder
+
+Problem: Can't connect to API
+Solution: Ensure API is running at http://localhost:7084
+
+Problem: Application won't start
+Solution: Install .NET 8.0 Desktop Runtime
+
+Problem: Session expired errors
+Solution: Just login again (token expired)
+
+📞 SUPPORT
+───────────────────────────────────────────────────────────────────────
+For detailed help:
+1. Read SETUP.md for step-by-step instructions
+2. Check README.md for feature documentation
+3. Review PROJECT_OVERVIEW.md for technical details
+
+═══════════════════════════════════════════════════════════════════════
+  Ready to build amazing support experiences! 🚀
+═══════════════════════════════════════════════════════════════════════

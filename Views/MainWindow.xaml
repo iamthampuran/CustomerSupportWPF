@@ -1,0 +1,294 @@
+<Window x:Class="CustomerSupportWPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Customer Support System"
+        Height="800" Width="1400"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+
+    <Border Background="{StaticResource BackgroundBrush}" CornerRadius="20">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="40" ShadowDepth="0" Opacity="0.5"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" 
+                    Background="{StaticResource SurfaceBrush}" 
+                    CornerRadius="20,20,0,0"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Logo -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="🎫" FontSize="32" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Support System" 
+                                  FontSize="20" 
+                                  FontWeight="Bold" 
+                                  Foreground="{StaticResource TextPrimaryBrush}"
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- User Info -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Background="{StaticResource GlassBrush}" 
+                                CornerRadius="20" 
+                                Padding="15,8" 
+                                Margin="0,0,15,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👤" FontSize="18" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding UserName}" 
+                                              Foreground="{StaticResource TextPrimaryBrush}" 
+                                              FontWeight="SemiBold"
+                                              FontSize="13"/>
+                                    <TextBlock Text="{Binding UserRole}" 
+                                              Foreground="{StaticResource TextSecondaryBrush}" 
+                                              FontSize="11"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- User Management Button (Admin Only) -->
+                        <Button Content="👥 Manage Users" 
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding UserManagementCommand}"
+                                Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisibility}}"
+                                Margin="0,0,10,0"
+                                Padding="15,8"/>
+
+                        <!-- Logout Button -->
+                        <Button Content="🚪 Logout" 
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding LogoutCommand}"
+                                Padding="15,8"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Content -->
+            <Grid Grid.Row="1" Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Dashboard Stats -->
+                <Grid Grid.Row="0" Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Total Tickets -->
+                    <Border Grid.Column="0" Style="{StaticResource GlassPanel}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="📊 Total Tickets" 
+                                      Foreground="{StaticResource TextSecondaryBrush}" 
+                                      FontSize="12" 
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding TotalTickets}" 
+                                      Foreground="{StaticResource TextPrimaryBrush}" 
+                                      FontSize="32" 
+                                      FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Open Tickets -->
+                    <Border Grid.Column="1" Style="{StaticResource GlassPanel}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="🔵 Open" 
+                                      Foreground="{StaticResource TextSecondaryBrush}" 
+                                      FontSize="12" 
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding OpenTickets}" 
+                                      Foreground="#3B82F6" 
+                                      FontSize="32" 
+                                      FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- In Progress -->
+                    <Border Grid.Column="2" Style="{StaticResource GlassPanel}" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="🟡 In Progress" 
+                                      Foreground="{StaticResource TextSecondaryBrush}" 
+                                      FontSize="12" 
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding InProgressTickets}" 
+                                      Foreground="#FBBF24" 
+                                      FontSize="32" 
+                                      FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Closed -->
+                    <Border Grid.Column="3" Style="{StaticResource GlassPanel}">
+                        <StackPanel>
+                            <TextBlock Text="🟢 Closed" 
+                                      Foreground="{StaticResource TextSecondaryBrush}" 
+                                      FontSize="12" 
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="{Binding ClosedTickets}" 
+                                      Foreground="#22C55E" 
+                                      FontSize="32" 
+                                      FontWeight="Bold"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Tickets List -->
+                <Border Grid.Row="1" Style="{StaticResource GlassPanel}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Toolbar -->
+                        <Grid Grid.Row="0" Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Search -->
+                            <TextBox Grid.Column="0" 
+                                    Style="{StaticResource ModernTextBox}" 
+                                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,10,0">
+                                <TextBox.Resources>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource ModernTextBox}">
+                                        <Style.Triggers>
+                                            <Trigger Property="Text" Value="">
+                                                <Setter Property="Background">
+                                                    <Setter.Value>
+                                                        <VisualBrush Stretch="None" AlignmentX="Left">
+                                                            <VisualBrush.Visual>
+                                                                <TextBlock Text="🔍 Search tickets..." 
+                                                                          Foreground="{StaticResource TextSecondaryBrush}" 
+                                                                          Margin="5,0,0,0"/>
+                                                            </VisualBrush.Visual>
+                                                        </VisualBrush>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+
+                            <!-- Action Buttons -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Content="➕ New Ticket" 
+                                       Style="{StaticResource PrimaryButton}" 
+                                       Command="{Binding CreateTicketCommand}"
+                                       Margin="0,0,10,0"/>
+                                <Button Content="🔄 Refresh" 
+                                       Style="{StaticResource SecondaryButton}" 
+                                       Command="{Binding RefreshCommand}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- DataGrid -->
+                        <DataGrid Grid.Row="1" 
+                                 Style="{StaticResource ModernDataGrid}"
+                                 ItemsSource="{Binding Tickets}"
+                                 SelectedItem="{Binding SelectedTicket}"
+                                 MouseDoubleClick="DataGrid_MouseDoubleClick"
+                                 ColumnHeaderStyle="{StaticResource DataGridColumnHeaderStyle}"
+                                 CellStyle="{StaticResource DataGridCellStyle}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Ticket #" 
+                                                   Binding="{Binding TicketNumber}" 
+                                                   Width="180"/>
+                                <DataGridTextColumn Header="Subject" 
+                                                   Binding="{Binding Subject}" 
+                                                   Width="*"/>
+                                <DataGridTemplateColumn Header="Priority" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding Priority, Converter={StaticResource PriorityColor}}" 
+                                                   CornerRadius="4" 
+                                                   Padding="8,4">
+                                                <TextBlock Text="{Binding Priority}" 
+                                                          Foreground="White" 
+                                                          FontSize="11" 
+                                                          FontWeight="SemiBold"
+                                                          HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Header="Status" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding Status, Converter={StaticResource StatusColor}}" 
+                                                   CornerRadius="4" 
+                                                   Padding="8,4">
+                                                <TextBlock Text="{Binding Status}" 
+                                                          Foreground="White" 
+                                                          FontSize="11" 
+                                                          FontWeight="SemiBold"
+                                                          HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Created" 
+                                                   Binding="{Binding CreatedDate, StringFormat='MMM dd, yyyy'}" 
+                                                   Width="120"/>
+                                <DataGridTextColumn Header="Assigned To" 
+                                                   Binding="{Binding AssignedTo}" 
+                                                   Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <!-- No Tickets Message -->
+                        <StackPanel Grid.Row="1" 
+                                   VerticalAlignment="Center" 
+                                   HorizontalAlignment="Center"
+                                   Visibility="{Binding TotalTickets, Converter={StaticResource BoolToVisibility}, ConverterParameter=Invert}">
+                            <TextBlock Text="📭" FontSize="64" HorizontalAlignment="Center" Opacity="0.3"/>
+                            <TextBlock Text="No tickets found" 
+                                      Foreground="{StaticResource TextSecondaryBrush}" 
+                                      FontSize="16" 
+                                      HorizontalAlignment="Center" 
+                                      Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Loading Overlay -->
+                <Grid Grid.Row="1" 
+                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}"
+                     Background="#80000000">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="⏳" FontSize="64" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Loading tickets..." 
+                                  Foreground="White" 
+                                  FontSize="16" 
+                                  HorizontalAlignment="Center" 
+                                  Margin="0,15,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
